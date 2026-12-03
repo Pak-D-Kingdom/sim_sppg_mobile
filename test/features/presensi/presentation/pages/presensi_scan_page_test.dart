@@ -19,9 +19,11 @@ void main() {
 
   testWidgets(
       'PresensiScanPage starts with camera off and enables confirm only after capture',
+      timeout: const Timeout(Duration(seconds: 15)),
       (WidgetTester tester) async {
     final bloc = di.sl<PresensiBloc>()
       ..add(const LoadPresensiStatusEvent(requestedType: PresensiType.clockIn));
+    addTearDown(bloc.close);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -57,6 +59,7 @@ void main() {
 
     // Tap confirm -> transitions to Clock-Out with fresh camera-off state
     await tester.ensureVisible(confirmFinder);
+    await tester.pumpAndSettle();
     await tester.tap(confirmFinder);
     await tester.pumpAndSettle();
 
@@ -67,12 +70,11 @@ void main() {
       'Konfirmasi Clock-Out (Pulang)',
     );
     expect(tester.widget<ElevatedButton>(confirmOutFinder).onPressed, isNull);
-
-    await bloc.close();
   });
 
   testWidgets(
       'Home Clock-Out button switches to Presensi tab without pushing a new route',
+      timeout: const Timeout(Duration(seconds: 15)),
       (WidgetTester tester) async {
     await tester.pumpWidget(
       const MaterialApp(

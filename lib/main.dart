@@ -6,8 +6,6 @@ import 'core/localization/locale_cubit.dart';
 import 'core/routes/app_router.dart';
 import 'core/routes/app_routes.dart';
 import 'core/theme/app_theme.dart';
-import 'core/usecase/usecase.dart';
-import 'features/auth/domain/usecases/get_cached_session.dart';
 import 'injection_container.dart' as di;
 
 void main() async {
@@ -15,17 +13,13 @@ void main() async {
   await SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(AppTheme.systemUiOverlayStyle);
   await di.init();
-  final sessionResult = await di.sl<GetCachedSession>()(const NoParams());
-  final hasSession = sessionResult.fold((_) => false, (s) => s != null);
-  runApp(
-    MyApp(initialRoute: hasSession ? AppRoutes.main : AppRoutes.login),
-  );
+  runApp(const MyApp());
 }
 
 class MyApp extends StatelessWidget {
   final String initialRoute;
 
-  const MyApp({super.key, this.initialRoute = AppRoutes.login});
+  const MyApp({super.key, this.initialRoute = AppRoutes.splash});
 
   @override
   Widget build(BuildContext context) {

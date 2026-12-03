@@ -7,6 +7,7 @@ import '../../features/akun/presentation/pages/pusat_bantuan_page.dart';
 import '../../features/akun/presentation/pages/ubah_kata_sandi_page.dart';
 import '../../features/auth/presentation/pages/login_page.dart';
 import '../../features/auth/presentation/pages/lupa_kata_sandi_page.dart';
+import '../../features/auth/presentation/pages/splash_page.dart';
 import '../../features/cuti/main/domain/entities/cuti_tab_type.dart';
 import '../../features/cuti/main/presentation/pages/main_cuti_page.dart';
 import '../../features/jadwal/presentation/pages/jadwal_page.dart';
@@ -25,6 +26,12 @@ class AppRouter {
 
   static Route<dynamic> onGenerateRoute(RouteSettings settings) {
     switch (settings.name) {
+      case AppRoutes.splash:
+        return MaterialPageRoute(
+          builder: (_) => const SplashPage(),
+          settings: settings,
+        );
+
       case AppRoutes.main:
         return MaterialPageRoute(
           builder: (_) => const MainPage(),

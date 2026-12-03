@@ -71,6 +71,7 @@ flutter:
 
   assets:
     - assets/language/
+    - assets/images/
 
   fonts:
     - family: Poppins
