@@ -33,8 +33,6 @@ class _JadwalPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canPop = Navigator.canPop(context);
-
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -88,7 +86,6 @@ class _JadwalPageView extends StatelessWidget {
                     child: JadwalHeaderWidget(
                       title: context.l10n.scheduleAndHolidays,
                       location: state.data.location,
-                      showBackButton: canPop,
                     ),
                   ),
 

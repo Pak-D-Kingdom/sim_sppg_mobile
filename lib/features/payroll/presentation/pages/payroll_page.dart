@@ -32,8 +32,6 @@ class _PayrollPageView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canPop = Navigator.canPop(context);
-
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
@@ -87,7 +85,6 @@ class _PayrollPageView extends StatelessWidget {
                     child: PayrollHeaderWidget(
                       title: context.l10n.payrollTitle,
                       subtitle: context.l10n.payrollHeaderSubtitle,
-                      showBackButton: canPop,
                     ),
                   ),
 
